@@ -67,6 +67,16 @@ This indicates an association between property-information availability and the 
 
 These findings will be considered during feature selection, missing-value treatment and model validation. No variables or observations were removed during this profiling exercise.
 
+### Target Variable Distribution and Class Imbalance
+
+The training dataset contains 307,511 applicants, of whom 282,686 (91.93%) belong to the non-payment-difficulty class (`TARGET = 0`) and 24,825 (8.07%) belong to the payment-difficulty class (`TARGET = 1`).
+
+The resulting majority-to-minority class ratio is approximately 11.39:1, indicating substantial class imbalance.
+
+This imbalance has important implications for predictive modelling. A classifier that predominantly predicts the majority class could achieve high overall accuracy while failing to identify applicants experiencing payment difficulties.
+
+Consequently, model evaluation will not rely on accuracy alone. Recall, precision, F1-score, ROC-AUC, PR-AUC and probability calibration will also be considered. Class-imbalance treatments, if required, will be evaluated within the training process to prevent data leakage.
+
 ## 5. Data Integrity
 
 Relationships between the datasets will be validated before database integration.
