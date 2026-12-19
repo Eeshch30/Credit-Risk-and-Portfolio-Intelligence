@@ -51,6 +51,22 @@ Missing values are being profiled before any imputation or deletion decisions.
 
 In `installments_payments`, 2,905 records have missing values in both `AMT_PAYMENT` and `DAYS_ENTRY_PAYMENT`. These records will be retained for further investigation.
 
+### Property-Variable Missingness Analysis
+
+An investigation of the 15 most incomplete property-related variables in `application_train.csv` revealed substantial overlap in their missingness patterns.
+
+- 83,095 applicants (approximately 27.0%) had none of the 15 variables missing.
+- 201,794 applicants (approximately 65.6%) had all 15 variables missing.
+- The missingness indicators exhibited strong positive correlations, suggesting that property-related information tends to be unavailable collectively rather than independently.
+
+A comparison of applicant characteristics showed that applicants with all 15 variables missing had lower average income, credit amounts and annuity amounts, and were slightly younger on average.
+
+The observed `TARGET` rate was 6.93% among applicants with all 15 variables available, compared with 8.70% among applicants with all 15 variables missing.
+
+This indicates an association between property-information availability and the observed payment-difficulty rate. It does not establish causation, and the difference may partly reflect other applicant characteristics.
+
+These findings will be considered during feature selection, missing-value treatment and model validation. No variables or observations were removed during this profiling exercise.
+
 ## 5. Data Integrity
 
 Relationships between the datasets will be validated before database integration.
